@@ -16,13 +16,13 @@ export async function getNavarraRecyclingPoints() {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(`Error HTTP ${response.status} al consultar CKAN`);
+      throw new Error(`Error HTTP ${response.status} al consultar CKAN Navarra`);
     }
 
     const data = await response.json();
 
     if (!data.success || !data.result?.records) {
-      throw new Error('Estructura inesperada en la respuesta de la API CKAN');
+      throw new Error('Estructura inesperada en la respuesta de la API CKAN Navarra');
     }
 
     const records = data.result.records;
@@ -37,6 +37,6 @@ export async function getNavarraRecyclingPoints() {
     }
   }
 
-  console.log(`✅ Descarga completa: ${allRecords.length} puntos totales`);
+  console.log(`✅ Descarga completa: ${allRecords.length} puntos totales en Navarra`);
   return allRecords;
 }
